@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Risikomodell – skredrisiko i Bergen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#eef1ef; --surface:#ffffff; --ink:#1b2830; --muted:#5a6b73; --line:#cfd8d6;
+  --accent:#23686e; --warn:#b98a1f; --low:#4f8a5b; --mid:#c9962b; --high:#b5483a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121b20;--surface:#1b272e;--ink:#e6eceb;--muted:#9bb0b6;--line:#2d3d45;--accent:#6bbcc2;--warn:#e0b44c;--low:#6fb87c;--mid:#e0b44c;--high:#e4705f;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#121b20;--surface:#1b272e;--ink:#e6eceb;--muted:#9bb0b6;--line:#2d3d45;--accent:#6bbcc2;--warn:#e0b44c;--low:#6fb87c;--mid:#e0b44c;--high:#e4705f;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:1.2rem;overflow-x:auto;padding:.8rem 1.2rem;font:600 15px "Bricolage Grotesque",system-ui,sans-serif}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--accent);outline:none;text-decoration:underline}
+section,header{max-width:900px;margin:0 auto;padding:4.5rem 1.4rem 1rem}
+header{padding-top:5rem}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700;letter-spacing:-.02em}
+h3{font-size:1.2rem;font-weight:700}
+p{max-width:64ch}
+.lead{font-size:1.25rem;color:var(--muted)}
+.byline{color:var(--muted);font:500 15px "Bricolage Grotesque",system-ui,sans-serif}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:1.4rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.2rem}
+.box p{margin:.3em 0 0;font-size:16px;line-height:1.55}
+.box h3{margin:0}
+.slot{border:2px dashed var(--line);border-radius:6px;padding:1.4rem;color:var(--muted);font-size:15px;margin-top:1rem;background:transparent}
+.tl{border-left:3px solid var(--accent);margin:1.4rem 0 0 .4rem;padding-left:1.4rem}
+.tl div{margin-bottom:1.4rem}
+.tl b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.tl span{color:var(--muted);font-size:15px}
+.tl p{margin:.2em 0 0;font-size:16px;line-height:1.55}
+.callout{border-left:4px solid var(--warn);padding:.2rem 0 .2rem 1.1rem;margin:1.4rem 0;max-width:64ch}
+.model{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.3rem;margin-top:1.4rem}
+.ctrls{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font:600 14px "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+select,input[type=range]{width:100%;margin-top:.3rem;font:16px "Source Serif 4",serif}
+select{padding:.45rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{display:flex;gap:1.2rem;align-items:center;margin-top:1.3rem;flex-wrap:wrap}
+.badge{font:800 1.6rem "Bricolage Grotesque",system-ui,sans-serif;padding:.5rem 1.1rem;border-radius:4px;color:#fff;min-width:7.5rem;text-align:center;background:var(--low)}
+.badge.mid{background:#8a6410}.badge.high{background:#a03e31}
+#why{flex:1;min-width:220px;font-size:16px;margin:0}
+ul.plain{padding-left:1.2rem;max-width:64ch}
+ul.plain li{margin-bottom:.4rem}
+.src{font-size:15px;color:var(--muted)}
+figure{margin:1.4rem 0 0}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:.4rem;max-width:70ch}
+.figrow{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.figrow figure{margin-top:1.4rem}.legend img{max-width:340px}
+.type{border-top:1px solid var(--line);padding-top:1.6rem;margin-top:1.8rem}.type h3{font-size:1.5rem}.type .figrow{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cmp{width:100%;border-collapse:collapse;font-size:16px;margin-top:1.2rem}.cmp th,.cmp td{border:1px solid var(--line);padding:.6rem .8rem;text-align:left;vertical-align:top;background:var(--surface)}.cmp th{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.tablewrap{overflow-x:auto}
+footer{max-width:900px;margin:3rem auto 0;padding:1.4rem;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}}
+
+/* --- farger og tema --- */
+:root{--tint:#dcebe8;--c1:#1f7a8c;--c2:#2a6f97;--c3:#d9922b;--c4:#3a9d8f;--c5:#7a5aa6;--c6:#c4553f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:#18282f}}
+:root[data-theme="dark"]{--tint:#18282f}
+body{overflow-x:hidden}
+header{max-width:none;position:relative;overflow:hidden;padding:5.5rem max(1.4rem,calc((100% - 900px)/2)) 7rem;background:linear-gradient(135deg,#0d3f4f 0%,#2a6f97 55%,#3a9d8f 100%);color:#fff}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V70l120-40 90 35 130-55 110 60 100-30 140 50 120-65 150 70 110-35 130 40v120z' fill='%23eef1ef'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header::after{filter:brightness(.1) saturate(.5)}}
+header h1{color:#fff}header .lead{color:#d8f0ee}header .byline{color:#bfe3e0}
+nav{background:var(--surface);border-bottom:3px solid var(--c1)}
+nav a{padding:.2rem .1rem;border-bottom:2px solid transparent}nav a:hover{border-bottom-color:var(--c3);text-decoration:none}
+section:nth-of-type(even){background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);padding-bottom:3rem}
+section{padding-bottom:3rem}
+h2{border-left:8px solid var(--c1);padding-left:.8rem}
+section:nth-of-type(3n+2) h2{border-left-color:var(--c3)}
+section:nth-of-type(3n) h2{border-left-color:var(--c5)}
+.grid .box{border-top:5px solid var(--c1)}
+.grid .box:nth-child(6n+2){border-top-color:var(--c3)}.grid .box:nth-child(6n+3){border-top-color:var(--c4)}
+.grid .box:nth-child(6n+4){border-top-color:var(--c5)}.grid .box:nth-child(6n+5){border-top-color:var(--c2)}.grid .box:nth-child(6n+6){border-top-color:var(--c6)}
+.box h3{color:var(--accent)}
+.type h3{color:#fff;display:inline-block;padding:.2rem .8rem;border-radius:4px;background:var(--c1)}
+.type:nth-of-type(2) h3{background:#5b6b73}.type:nth-of-type(3) h3{background:var(--c2)}.type:nth-of-type(4) h3{background:#8a6a3d}
+.type:nth-of-type(5) h3{background:var(--c5)}.type:nth-of-type(6) h3{background:#4a7fa8}.type:nth-of-type(7) h3{background:var(--c4)}
+.callout{background:var(--surface);border-left-color:var(--c3);padding:1rem 1.2rem;border-radius:0 6px 6px 0}
+.cmp th{background:var(--c1);color:#fff;border-color:var(--c1)}
+.cmp tr:nth-child(even) td{background:var(--tint)}
+.tl{border-left-color:var(--c3)}.tl div{position:relative}.tl div::before{content:"";position:absolute;left:calc(-1.4rem - 8px);top:.45rem;width:13px;height:13px;border-radius:50%;background:var(--c3);border:3px solid var(--bg)}
+.model{border-top:5px solid var(--c4)}
+figure img{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+footer{background:var(--surface)}
+
+/* --- hvitt og lyseblått tema --- */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:light;--bg:#ffffff;--surface:#ffffff;--tint:#eaf4fd;--ink:#0f3350;--muted:#2f6290;--line:#c6def3;--accent:#1971c2;--warn:#4dabf7;--c1:#1971c2;--c2:#4dabf7;--c3:#38b6e8;--c4:#15aabf;--c5:#5c7cfa;--c6:#3b5bdb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:light;--bg:#ffffff;--surface:#ffffff;--tint:#eaf4fd;--ink:#0f3350;--muted:#2f6290;--line:#c6def3;--accent:#1971c2;--c1:#1971c2;--c2:#4dabf7;--c3:#38b6e8;--c4:#15aabf;--c5:#5c7cfa;--c6:#3b5bdb}:root:not([data-theme="light"]) header::after{filter:none}}
+body{background:#fff;color:var(--ink)}
+header{background:linear-gradient(135deg,#f1f8ff 0%,#cfe6fa 55%,#a5d4f6 100%);color:var(--ink)}
+header h1{color:#0b3a5c}header .lead{color:#1c5a8a}header .byline{color:#2f6290}
+header::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V70l120-40 90 35 130-55 110 60 100-30 140 50 120-65 150 70 110-35 130 40v120z' fill='%23ffffff'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+nav{background:#fff;border-bottom:3px solid #74c0fc}
+.type h3,.type:nth-of-type(n) h3{background:#1971c2}
+.type:nth-of-type(2) h3{background:#1864ab}.type:nth-of-type(3) h3{background:#1c7ed6}.type:nth-of-type(4) h3{background:#0b7285}
+.type:nth-of-type(5) h3{background:#3b5bdb}.type:nth-of-type(6) h3{background:#1971c2}.type:nth-of-type(7) h3{background:#0c8599}
+.cmp th{background:#1971c2;border-color:#1971c2}
+.cmp td,.cmp th{border-color:var(--line)}
+.callout{background:#f3f9ff;border-left-color:#38b6e8}
+.tl div::before{border-color:#fff}
+figure img{box-shadow:0 2px 10px rgba(25,113,194,.15)}
+footer{background:#fff}
+
+.areas{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.areas th{font:700 13px "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);text-align:left;padding:.3rem .4rem;border-bottom:2px solid var(--line)}
+.areas td{padding:.3rem .3rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.areas input,.areas select{width:100%;margin:0;padding:.35rem;font:15px "Source Serif 4",Georgia,serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.areas input[type=text]{min-width:120px}
+.areas button.del{border:0;background:transparent;color:#a03e31;font-size:20px;cursor:pointer;padding:.2rem .5rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.btns button{font:600 15px "Bricolage Grotesque",system-ui,sans-serif;padding:.55rem 1rem;border-radius:4px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.btns button.main{background:var(--accent);color:#fff}
+.winner{background:#e7f3ff;border-left:6px solid var(--accent);padding:.9rem 1.2rem;border-radius:0 6px 6px 0;margin:1.2rem 0 .8rem;font-size:19px}
+.rank{list-style:none;padding:0;margin:0}
+.rank li{display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .6rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.rank .n{font:800 1.4rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent)}
+.rank .nm{font-weight:600}.rank .sub{color:var(--muted);font-size:14px}
+.rank .bar{height:10px;background:#e7f3ff;border-radius:5px;margin-top:.3rem;overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--accent)}
+.xscroll{overflow-x:auto}
+
+.areas td.sc{font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent);white-space:nowrap;text-align:right;padding-right:.8rem}
+.areas td.nmc{font-weight:600;min-width:120px}
+.part{border-top:4px solid var(--c2);padding-top:.4rem;margin-top:2rem}
+.part h3{margin-top:.6rem}
+.times{font:800 2rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent);margin:1.4rem 0 .2rem;text-align:center}
+</style>
+<style>section{padding-top:2rem}</style>
+</head>
+<body>
+<section id="modell">
+<div class="model">
+<p><b>Eksempeltall.</b> Områdene og tallene er eksempler for å vise hvordan modellen virker, og er ikke ekte data. Bytt ut med egne tall fra NVE Atlas, brattkart.no, NGU og SSB.</p>
+
+<div class="part"><h3>Del 1: Skredfare (0–10)</h3>
+<p>Fare = 40 % <b>bratthet</b> (andel av området brattere enn 25°) + 30 % <b>løsmasse</b> (poeng etter hvor ustabil massen er) + 30 % <b>skredhistorikk</b> (registrerte skred i NVE Atlas, 20 eller flere gir full score).</p>
+<div class="xscroll"><table class="areas"><thead><tr><th>Område</th><th>Bratt &gt;25° (%)</th><th>Løsmasse</th><th>Registrerte skred</th><th>Fare</th><th></th></tr></thead><tbody id="rows1"></tbody></table></div>
+<div class="btns"><button class="main" id="add" type="button">Legg til område</button><button id="reset" type="button">Tilbake til eksempeltall</button></div>
+</div>
+
+<div class="part"><h3>Del 2: Konsekvens (0–10)</h3>
+<p>Konsekvens = 60 % <b>befolkning</b> (innbyggere i området, 30 000 gir full score) + 40 % <b>infrastruktur</b> (vei, jernbane og Bybanen). Områdene er de samme som i del 1.</p>
+<div class="xscroll"><table class="areas"><thead><tr><th>Område</th><th>Innbyggere</th><th>Infrastruktur</th><th>Konsekvens</th></tr></thead><tbody id="rows2"></tbody></table></div>
+</div>
+
+<div class="part"><h3>Del 3: Skredrisiko = fare × konsekvens (0–100)</h3>
+<p>Her ganger vi tallene fra del 1 og del 2. Høyest poeng er området med størst risiko. Ved lik poengsum rangeres området med høyest fare først.</p>
+<div class="winner" id="winner" aria-live="polite"></div>
+<ol class="rank" id="rank"></ol>
+</div>
+</div>
+
+</section>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var SOIL=[["Bart fjell",3],["Tynt løsmassedekke",4],["Morene",6],["Forvitringsmateriale",7],["Skredmateriale",9],["Breelv- og brevavsetning",5],["Elve- og bekkeavsetning",5],["Marin avsetning",6],["Fyllmasse",6]];
+  var INFRA=[["Ingen",0],["Lokalvei",3],["Hovedvei",6],["Hovedvei og jernbane",8],["Bybane, jernbane og hovedvei",10]];
+  var EX=[["Sentrum",25,1,8,25000,10],["Åsane",40,2,12,15000,8],["Fyllingsdalen",55,1,6,18000,6],["Hjellestad",30,0,3,2000,3],["Fana (Hatlestad)",45,2,5,6000,6]];
+  var areas=[], cells=[];
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function fare(a){return 0.4*clamp(a.pct,0,100)/10+0.3*SOIL[a.soil][1]+0.3*clamp(a.n,0,20)/20*10}
+  function kons(a){return 0.6*clamp(a.pop,0,30000)/30000*10+0.4*a.infra}
+  function f1(x){return x.toFixed(1).replace(".",",")}
+  function opts(list,val){return list.map(function(o){return '<option value="'+o[1]+'"'+(o[1]===val?' selected':'')+'>'+o[0]+'</option>'}).join("")}
+  function soilOpts(val){return SOIL.map(function(o,i){return '<option value="'+i+'"'+(i===val?' selected':'')+'>'+o[0]+'</option>'}).join("")}
+  function build(){
+    var t1=$("rows1"), t2=$("rows2"); t1.innerHTML=""; t2.innerHTML=""; cells=[];
+    areas.forEach(function(a,idx){
+      var r1=document.createElement("tr");
+      r1.innerHTML='<td><input type="text" aria-label="Områdenavn"></td>'+
+        '<td><input type="number" min="0" max="100" step="1" aria-label="Andel bratt terreng i prosent"></td>'+
+        '<td><select aria-label="Løsmasse">'+soilOpts(a.soil)+'</select></td>'+
+        '<td><input type="number" min="0" step="1" aria-label="Antall registrerte skred"></td>'+
+        '<td class="sc"></td>'+
+        '<td><button class="del" type="button" aria-label="Fjern område" title="Fjern område">×</button></td>';
+      var i1=r1.querySelectorAll("input"), s1=r1.querySelector("select");
+      i1[0].value=a.name; i1[1].value=a.pct; i1[2].value=a.n;
+      var r2=document.createElement("tr");
+      r2.innerHTML='<td class="nmc"></td>'+
+        '<td><input type="number" min="0" step="100" aria-label="Innbyggere"></td>'+
+        '<td><select aria-label="Infrastruktur">'+opts(INFRA,a.infra)+'</select></td>'+
+        '<td class="sc"></td>';
+      var i2=r2.querySelector("input"), s2=r2.querySelector("select");
+      i2.value=a.pop;
+      var c={name:r2.children[0],fare:r1.querySelector(".sc"),kons:r2.querySelector(".sc")};
+      cells.push(c);
+      i1[0].addEventListener("input",function(){a.name=i1[0].value;update()});
+      i1[1].addEventListener("input",function(){a.pct=parseFloat(i1[1].value)||0;update()});
+      s1.addEventListener("change",function(){a.soil=parseInt(s1.value,10);update()});
+      i1[2].addEventListener("input",function(){a.n=parseFloat(i1[2].value)||0;update()});
+      i2.addEventListener("input",function(){a.pop=parseFloat(i2.value)||0;update()});
+      s2.addEventListener("change",function(){a.infra=parseFloat(s2.value);update()});
+      r1.querySelector(".del").addEventListener("click",function(){areas.splice(idx,1);build();update()});
+      t1.appendChild(r1); t2.appendChild(r2);
+    });
+  }
+  function update(){
+    areas.forEach(function(a,i){
+      cells[i].name.textContent=a.name||"Uten navn";
+      cells[i].fare.textContent=f1(fare(a));
+      cells[i].kons.textContent=f1(kons(a));
+    });
+    var list=areas.map(function(a){var f=fare(a),k=kons(a);return {name:a.name||"Uten navn",fare:f,kons:k,risk:f*k}});
+    list.sort(function(x,y){return (y.risk-x.risk)||(y.fare-x.fare)});
+    var ol=$("rank"), w=$("winner"); ol.innerHTML=""; w.innerHTML="";
+    if(!list.length){w.textContent="Legg til minst ett område.";return}
+    var b=document.createElement("b"); b.textContent=list[0].name;
+    w.appendChild(document.createTextNode("Høyest risiko: ")); w.appendChild(b);
+    w.appendChild(document.createTextNode(" med "+f1(list[0].risk)+" poeng av 100."));
+    list.forEach(function(r,i){
+      var li=document.createElement("li");
+      var n=document.createElement("div"); n.className="n"; n.textContent=i+1;
+      var d=document.createElement("div");
+      var nm=document.createElement("div"); nm.className="nm"; nm.textContent=r.name+" – "+f1(r.risk)+" poeng";
+      var sb=document.createElement("div"); sb.className="sub"; sb.textContent="Fare "+f1(r.fare)+" × konsekvens "+f1(r.kons)+" = "+f1(r.risk);
+      var bar=document.createElement("div"); bar.className="bar"; var fill=document.createElement("i"); fill.style.width=clamp(r.risk,0,100)+"%"; bar.appendChild(fill);
+      d.appendChild(nm); d.appendChild(sb); d.appendChild(bar);
+      li.appendChild(n); li.appendChild(d); ol.appendChild(li);
+    });
+  }
+  function reset(){areas=EX.map(function(e){return {name:e[0],pct:e[1],soil:e[2],n:e[3],pop:e[4],infra:e[5]}});build();update()}
+  $("add").addEventListener("click",function(){areas.push({name:"Nytt område",pct:30,soil:1,n:0,pop:1000,infra:0});build();update()});
+  $("reset").addEventListener("click",reset);
+  reset();
+})();
+</script>
+</body>
+</html>
